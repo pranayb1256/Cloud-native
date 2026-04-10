@@ -1,0 +1,21 @@
+{
+  "name": "cloudnotes-backend",
+  "version": "1.0.0",
+  "description": "Backend API for CloudNotes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@auth0/auth0-react": "^2.16.1",
+    "@aws-sdk/client-s3": "^3.1028.0",
+    "@aws-sdk/s3-request-presigner": "^3.1028.0",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.1",
+    "express-oauth2-jwt-bearer": "^1.8.0",
+    "mongoose": "^9.4.1",
+    "multer": "^2.1.1"
+  }
+}
