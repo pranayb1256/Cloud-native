@@ -16,7 +16,7 @@ function App() {
 
   useEffect(() => {
     // Calling the local backend for now. Will map to AWS API Gateway/ALB later
-    fetch('http://localhost:3000/api/notes')
+    fetch('https://13.201.123.13:3000')
       .then((res) => res.json())
       .then((data) => {
         setNotes(data);
