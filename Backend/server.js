@@ -1,4 +1,5 @@
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
@@ -23,7 +24,10 @@ const noteSchema = new mongoose.Schema({
   content: String,
   userId: String,
   attachmentUrl: String,
-  tags: [String]
+  tags: [String],
+  color: { type: String, default: '#ffffff' },
+  x: { type: Number, default: 100 },
+  y: { type: Number, default: 100 }
 }, { timestamps: true });
 const Note = mongoose.model('Note', noteSchema);
 
@@ -104,15 +108,20 @@ app.get('/api/upload-url', checkJwt, async (req, res) => {
         });
         
         const uploadUrl = await getSignedUrl(s3Client, command, { expiresIn: 3600 });
-        
-        // Return URL directly to the frontend to upload directly to S3 Bucket
-        res.json({ uploadUrl, fileUrl: `https://${process.env.AWS_S3_BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com/${key}` });
+        res.json({ uploadUrl, key });
     } catch (err) {
-        console.error('S3 Error:', err);
-        res.status(500).json({ error: 'Error generating S3 URL' });
+        res.status(500).json({ error: 'Error generating upload URL' });
     }
 });
 
+// Generic JSON Error handler
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(err.status || 500).json({ 
+    message: err.message || 'Internal Server Error' 
+  });
+});
+
 app.listen(PORT, () => {
-    console.log(`CloudNotes Backend running on http://localhost:${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });

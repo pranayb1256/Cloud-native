@@ -9,7 +9,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       domain="dev-o05tr0k74su6r1as.jp.auth0.com"
       clientId="2hkOvapMs9TmEwvIBUBkiAMMAMuZaIrg"
       authorizationParams={{
-        redirect_uri: window.location.origin
+        redirect_uri: window.location.origin,
+        audience: "https://cloudnotes-api.com"
       }}
     >
       <App />
